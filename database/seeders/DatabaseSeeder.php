@@ -22,5 +22,6 @@ class DatabaseSeeder extends Seeder
 
         // Contoh data dari setiap fitur
         $this->call(MahasiswaSeeder::class);
+        $this->call(JadwalSeeder::class);
     }
 }

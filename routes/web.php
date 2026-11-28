@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,4 +29,9 @@ Route::middleware('auth')->group(function () {
     Route::resource('mahasiswa', MahasiswaController::class)
         ->except('show')
         ->parameters(['mahasiswa' => 'mahasiswa']);
+
+    // Fitur C: Jadwal perkuliahan
+    Route::resource('jadwal', JadwalController::class)
+        ->except('show')
+        ->parameters(['jadwal' => 'jadwal']);
 });

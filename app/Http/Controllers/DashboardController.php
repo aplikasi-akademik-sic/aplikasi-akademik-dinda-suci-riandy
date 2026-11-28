@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Jadwal;
 use App\Models\Mahasiswa;
 
 /**
@@ -13,7 +14,8 @@ class DashboardController extends Controller
     {
         // Ringkasan jumlah data untuk ditampilkan di dashboard
         $jumlahMahasiswa = Mahasiswa::count();
+        $jumlahJadwal = Jadwal::count();
 
-        return view('dashboard', compact('jumlahMahasiswa'));
+        return view('dashboard', compact('jumlahMahasiswa', 'jumlahJadwal'));
     }
 }

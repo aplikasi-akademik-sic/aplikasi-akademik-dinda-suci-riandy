@@ -13,5 +13,10 @@
             <p class="angka">{{ $jumlahMahasiswa }}</p>
             <a href="{{ route('mahasiswa.index') }}">Lihat data mahasiswa</a>
         </div>
+        <div class="card">
+            <p class="muted">Jumlah jadwal kuliah</p>
+            <p class="angka">{{ $jumlahJadwal }}</p>
+            <a href="{{ route('jadwal.index') }}">Lihat jadwal perkuliahan</a>
+        </div>
     </div>
 @endsection

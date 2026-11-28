@@ -26,5 +26,13 @@ return [
         'nama' => 'nama',
         'jurusan' => 'jurusan',
         'semester' => 'semester',
+        'kode_mk' => 'kode mata kuliah',
+        'mata_kuliah' => 'mata kuliah',
+        'sks' => 'SKS',
+        'dosen' => 'dosen',
+        'hari' => 'hari',
+        'jam_mulai' => 'jam mulai',
+        'jam_selesai' => 'jam selesai',
+        'ruang' => 'ruang',
     ],
 ];
