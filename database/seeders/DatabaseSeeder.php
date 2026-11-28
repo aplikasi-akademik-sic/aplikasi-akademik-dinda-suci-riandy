@@ -3,23 +3,21 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
+/**
+ * Mengisi data awal ke database.
+ * Dijalankan dengan: php artisan db:seed (atau php artisan migrate --seed)
+ */
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        // Akun admin untuk login pertama kali.
+        // Password otomatis diubah menjadi hash oleh model User.
+        User::updateOrCreate(
+            ['email' => 'admin@akademik.test'],
+            ['name' => 'Administrator', 'password' => 'password']
+        );
     }
 }
