@@ -19,5 +19,8 @@ class DatabaseSeeder extends Seeder
             ['email' => 'admin@akademik.test'],
             ['name' => 'Administrator', 'password' => 'password']
         );
+
+        // Contoh data dari setiap fitur
+        $this->call(MahasiswaSeeder::class);
     }
 }

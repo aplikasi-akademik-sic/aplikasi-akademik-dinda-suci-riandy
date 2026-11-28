@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
 
 // Daftar alamat (route) aplikasi ditulis di file ini.
@@ -21,4 +22,10 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Fitur B: Data mahasiswa
+    // Satu baris ini membuat route daftar, tambah, simpan, ubah, perbarui, dan hapus
+    Route::resource('mahasiswa', MahasiswaController::class)
+        ->except('show')
+        ->parameters(['mahasiswa' => 'mahasiswa']);
 });

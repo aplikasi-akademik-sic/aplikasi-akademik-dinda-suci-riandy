@@ -22,5 +22,9 @@ return [
     'attributes' => [
         'email' => 'email',
         'password' => 'password',
+        'nim' => 'NIM',
+        'nama' => 'nama',
+        'jurusan' => 'jurusan',
+        'semester' => 'semester',
     ],
 ];
