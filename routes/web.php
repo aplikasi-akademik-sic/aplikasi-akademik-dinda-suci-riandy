@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\PreferensiController;
 use Illuminate\Support\Facades\Route;
 
 // Daftar alamat (route) aplikasi ditulis di file ini.
@@ -11,6 +12,9 @@ use Illuminate\Support\Facades\Route;
 
 // Halaman awal langsung diarahkan ke halaman login
 Route::redirect('/', '/login');
+
+// Ganti bahasa dan tema. Bisa dipakai sebelum maupun sesudah login.
+Route::post('/preferensi', [PreferensiController::class, 'update'])->name('preferensi');
 
 // Fitur A: Login & autentikasi
 // Hanya bisa dibuka oleh pengguna yang BELUM login

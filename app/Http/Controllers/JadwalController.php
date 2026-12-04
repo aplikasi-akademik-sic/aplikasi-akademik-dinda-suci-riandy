@@ -32,7 +32,7 @@ class JadwalController extends Controller
         Jadwal::create($this->validasi($request));
 
         return redirect()->route('jadwal.index')
-            ->with('success', 'Jadwal berhasil ditambahkan.');
+            ->with('success', __('Jadwal berhasil ditambahkan.'));
     }
 
     // Menampilkan form ubah jadwal
@@ -47,7 +47,7 @@ class JadwalController extends Controller
         $jadwal->update($this->validasi($request));
 
         return redirect()->route('jadwal.index')
-            ->with('success', 'Jadwal berhasil diubah.');
+            ->with('success', __('Jadwal berhasil diubah.'));
     }
 
     // Menghapus jadwal
@@ -56,7 +56,7 @@ class JadwalController extends Controller
         $jadwal->delete();
 
         return redirect()->route('jadwal.index')
-            ->with('success', 'Jadwal berhasil dihapus.');
+            ->with('success', __('Jadwal berhasil dihapus.'));
     }
 
     // Aturan isian form jadwal, dipakai saat tambah dan ubah

@@ -11,7 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Terapkan pilihan bahasa dan tema (dari cookie) di setiap halaman
+        $middleware->web(append: [
+            \App\Http\Middleware\TerapkanPreferensi::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

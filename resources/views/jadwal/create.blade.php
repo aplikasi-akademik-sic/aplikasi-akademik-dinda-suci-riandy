@@ -1,20 +1,26 @@
 @extends('layouts.app')
 
-@section('title', 'Tambah Jadwal')
+@section('title', __('Tambah Jadwal'))
 
 @section('content')
-    <h1>Tambah Jadwal</h1>
-
-    <div class="card">
-        <form action="{{ route('jadwal.store') }}" method="POST" novalidate>
-            @csrf
-
-            @include('jadwal._form')
-
-            <div class="form-actions">
-                <button type="submit" class="btn">Simpan</button>
-                <a href="{{ route('jadwal.index') }}" class="btn btn-secondary">Batal</a>
-            </div>
-        </form>
+    <div class="page-header">
+        <div>
+            <a href="{{ route('jadwal.index') }}" class="back-link">
+                <x-icon name="arrow-left" size="16" /> {{ __('Jadwal Perkuliahan') }}
+            </a>
+            <h1>{{ __('Tambah Jadwal') }}</h1>
+            <p class="page-subtitle">{{ __('Lengkapi data di bawah ini. Semua kolom wajib diisi.') }}</p>
+        </div>
     </div>
+
+    <form action="{{ route('jadwal.store') }}" method="POST" class="card form-card" novalidate>
+        @csrf
+
+        @include('jadwal._form')
+
+        <div class="form-footer">
+            <a href="{{ route('jadwal.index') }}" class="btn btn-secondary">{{ __('Batal') }}</a>
+            <button type="submit" class="btn btn-primary">{{ __('Simpan') }}</button>
+        </div>
+    </form>
 @endsection

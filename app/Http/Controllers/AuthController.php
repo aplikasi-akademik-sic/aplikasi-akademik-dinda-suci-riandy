@@ -36,7 +36,7 @@ class AuthController extends Controller
 
         // 4. Login gagal: kembali ke form login dengan pesan error
         return back()
-            ->withErrors(['email' => 'Email atau password salah.'])
+            ->withErrors(['email' => __('Email atau password salah.')])
             ->onlyInput('email');
     }
 
@@ -49,6 +49,6 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login')->with('success', 'Anda berhasil logout.');
+        return redirect()->route('login')->with('success', __('Anda berhasil logout.'));
     }
 }

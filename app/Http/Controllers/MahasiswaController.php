@@ -39,7 +39,7 @@ class MahasiswaController extends Controller
         Mahasiswa::create($data);
 
         return redirect()->route('mahasiswa.index')
-            ->with('success', 'Data mahasiswa berhasil ditambahkan.');
+            ->with('success', __('Data mahasiswa berhasil ditambahkan.'));
     }
 
     // Menampilkan form ubah mahasiswa
@@ -63,7 +63,7 @@ class MahasiswaController extends Controller
         $mahasiswa->update($data);
 
         return redirect()->route('mahasiswa.index')
-            ->with('success', 'Data mahasiswa berhasil diubah.');
+            ->with('success', __('Data mahasiswa berhasil diubah.'));
     }
 
     // Menghapus mahasiswa
@@ -72,6 +72,6 @@ class MahasiswaController extends Controller
         $mahasiswa->delete();
 
         return redirect()->route('mahasiswa.index')
-            ->with('success', 'Data mahasiswa berhasil dihapus.');
+            ->with('success', __('Data mahasiswa berhasil dihapus.'));
     }
 }

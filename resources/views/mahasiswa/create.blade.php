@@ -1,20 +1,26 @@
 @extends('layouts.app')
 
-@section('title', 'Tambah Mahasiswa')
+@section('title', __('Tambah Mahasiswa'))
 
 @section('content')
-    <h1>Tambah Mahasiswa</h1>
-
-    <div class="card">
-        <form action="{{ route('mahasiswa.store') }}" method="POST" novalidate>
-            @csrf
-
-            @include('mahasiswa._form')
-
-            <div class="form-actions">
-                <button type="submit" class="btn">Simpan</button>
-                <a href="{{ route('mahasiswa.index') }}" class="btn btn-secondary">Batal</a>
-            </div>
-        </form>
+    <div class="page-header">
+        <div>
+            <a href="{{ route('mahasiswa.index') }}" class="back-link">
+                <x-icon name="arrow-left" size="16" /> {{ __('Data Mahasiswa') }}
+            </a>
+            <h1>{{ __('Tambah Mahasiswa') }}</h1>
+            <p class="page-subtitle">{{ __('Lengkapi data di bawah ini. Semua kolom wajib diisi.') }}</p>
+        </div>
     </div>
+
+    <form action="{{ route('mahasiswa.store') }}" method="POST" class="card form-card" novalidate>
+        @csrf
+
+        @include('mahasiswa._form')
+
+        <div class="form-footer">
+            <a href="{{ route('mahasiswa.index') }}" class="btn btn-secondary">{{ __('Batal') }}</a>
+            <button type="submit" class="btn btn-primary">{{ __('Simpan') }}</button>
+        </div>
+    </form>
 @endsection
